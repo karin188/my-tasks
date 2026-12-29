@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مهامي</title>
+<style>
+body{font-family:system-ui,sans-serif;background:#f7f4ef;margin:0;padding:20px;}
+.card{background:#fff;border-radius:12px;padding:16px;max-width:500px;margin:0 auto 16px;box-shadow:0 1px 4px rgba(0,0,0,.08);}
+input{width:70%;padding:10px;border:1px solid #ddd;border-radius:8px;font-size:16px;}
+button{padding:10px 16px;background:#6b1d2a;color:#fff;border:0;border-radius:8px;font-size:16px;cursor:pointer;}
+.task{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee;}
+.del{background:#999;padding:6px 10px;font-size:14px;}
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>مهامي</h2>
+  <input id="title" placeholder="اكتبي مهمة...">
+  <input id="pw" type="password" placeholder="كلمة السر (للإضافة والحذف)" style="margin-top:8px;">
+  <button onclick="addTask()">إضافة</button>
+</div>
+<div class="card" id="list">جاري التحميل...</div>
+<p id="status" style="color:#a00;text-align:center"></p>
+<script>
+const API_BASE = "https://my-tasks-api.malakmalak1882004.workers.dev";
+
+function authHeaders() {
+  return {
+    "Content-Type": "application/json",
+    "Authorization": "Bearer " + document.getElementById("pw").value
+  };
+}
+
+async function loadTasks() {
+  try {
+    const res = await fetch(API_BASE + "/api/tasks");
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const tasks = await res.json();
+    const list = document.getElementById("list");
+    list.innerHTML = "";
+    if (!tasks.length) { list.textContent = "ما في مهام بعد."; return; }
+    tasks.forEach(t => {
+      const row = document.createElemen
