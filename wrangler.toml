@@ -5,4 +5,4 @@ compatibility_date = "2024-09-23"
 [[d1_databases]]
 binding = "DB"
 database_name = "my-tasks-db"
-database_id = "ضعي_رقم_القاعدة_هنا"
+database_id = "05ae976b-85e7-4e27-804c-b629f886bbbe"
