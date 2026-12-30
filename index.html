@@ -41,4 +41,46 @@ async function loadTasks() {
     list.innerHTML = "";
     if (!tasks.length) { list.textContent = "ما في مهام بعد."; return; }
     tasks.forEach(t => {
-      const row = document.createElemen
+      const row = document.createElement("div");
+      row.className = "task";
+      const span = document.createElement("span");
+      span.textContent = t.title;
+      const btn = document.createElement("button");
+      btn.className = "del";
+      btn.textContent = "حذف";
+      btn.onclick = () => deleteTask(t.id);
+      row.append(span, btn);
+      list.appendChild(row);
+    });
+  } catch (e) {
+    document.getElementById("status").textContent = "ما قدرنا نجيب المهام: " + e.message;
+  }
+}
+
+async function addTask() {
+  const input = document.getElementById("title");
+  const title = input.value.trim();
+  if (!title) return;
+  const res = await fetch(API_BASE + "/api/tasks", {
+    method: "POST",
+    headers: authHeaders(),
+    body: JSON.stringify({title})
+  });
+  if (res.ok) { input.value = ""; loadTasks(); }
+  else if (res.status === 401) document.getElementById("status").textContent = "كلمة السر غلط";
+  else document.getElementById("status").textContent = "ما انضافت: HTTP " + res.status;
+}
+
+async function deleteTask(id) {
+  const res = await fetch(API_BASE + "/api/tasks/" + id, {
+    method: "DELETE",
+    headers: authHeaders()
+  });
+  if (res.ok) loadTasks();
+  else if (res.status === 401) document.getElementById("status").textContent = "كلمة السر غلط";
+}
+
+loadTasks();
+</script>
+</body>
+</html>
